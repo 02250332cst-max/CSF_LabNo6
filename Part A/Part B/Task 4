@@ -1,0 +1,31 @@
+# Task 4: Trace Selection Sort
+
+
+def selection_sort_trace(lst):
+    """
+    Selection sort with step-by-step trace output after each pass.
+    Time Complexity: O(n^2)
+    """
+    n = len(lst)
+    for i in range(n - 1):
+        # Find minimum in unsorted portion
+        min_index = i
+        for j in range(i + 1, n):
+            if lst[j] < lst[min_index]:
+                min_index = j
+        # Swap
+        lst[i], lst[min_index] = lst[min_index], lst[i]
+        print(f"Pass {i + 1}: {lst}")
+    return lst
+
+
+def main():
+    lst = [64, 25, 12, 22, 11]
+    print(f"Original List: {lst}")
+    print()
+    selection_sort_trace(lst)
+    print(f"\nFinal Sorted List: {lst}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,74 @@
+# Task 8: Queue + Search
+
+from collections import deque
+
+
+class Queue:
+    """
+    Queue data structure using Python's deque.
+    Follows FIFO (First In, First Out) principle.
+    """
+
+    def __init__(self):
+        self.items = deque()
+
+    def enqueue(self, item):
+        """Add an element to the back of the queue."""
+        self.items.append(item)
+        print(f"Enqueued: {item} -> Queue: {list(self.items)}")
+
+    def dequeue(self):
+        """Remove and return the front element."""
+        if not self.is_empty():
+            return self.items.popleft()
+        return None
+
+    def is_empty(self):
+        """Check if the queue is empty."""
+        return len(self.items) == 0
+
+    def to_list(self):
+        """Convert queue contents to a list."""
+        return list(self.items)
+
+    def __str__(self):
+        return str(list(self.items))
+
+
+def linear_search(lst, target):
+    """
+    Performs linear search on a list.
+    Returns 1-based position if found, else -1.
+    Time Complexity: O(n)
+    """
+    for i in range(len(lst)):
+        if lst[i] == target:
+            return i + 1
+    return -1
+
+
+def main():
+    queue = Queue()
+
+    # Enqueue elements into the queue
+    elements = [11, 55, 33, 77, 22]
+    print("--- Inserting elements into the Queue ---")
+    for el in elements:
+        queue.enqueue(el)
+
+    # Convert queue to list for searching
+    lst = queue.to_list()
+    print(f"\nQueue as list: {lst}")
+
+    # Search for an element
+    target = int(input("Enter element to search: "))
+    position = linear_search(lst, target)
+
+    if position != -1:
+        print(f"Element {target} found at position {position}")
+    else:
+        print(f"Element {target} not found in the queue")
+
+
+if __name__ == "__main__":
+    main()

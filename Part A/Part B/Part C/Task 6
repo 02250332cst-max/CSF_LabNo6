@@ -1,0 +1,63 @@
+# Task 6: Fibonacci Comparison
+
+
+
+recursive_call_count = 0
+
+
+def iterative_fibonacci(n):
+    """
+    Calculates nth Fibonacci number using iteration.
+    Time Complexity: O(n)
+    Space Complexity: O(1)
+    """
+    if n <= 0:
+        return 0
+    if n == 1:
+        return 1
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+
+def recursive_fibonacci(n):
+    """
+    Calculates nth Fibonacci number using recursion.
+    Time Complexity: O(2^n) - exponential due to repeated subproblems
+    Space Complexity: O(n) - call stack depth
+    """
+    global recursive_call_count
+    recursive_call_count += 1  # Count each function call
+
+    if n <= 0:
+        return 0
+    if n == 1:
+        return 1
+    return recursive_fibonacci(n - 1) + recursive_fibonacci(n - 2)
+
+
+def main():
+    global recursive_call_count
+
+    n = int(input("Enter the position (n) for Fibonacci: "))
+
+    # Iterative result
+    iter_result = iterative_fibonacci(n)
+    print(f"\nIterative Fibonacci({n}) = {iter_result}")
+
+    # Recursive result with call count
+    recursive_call_count = 0
+    rec_result = recursive_fibonacci(n)
+    print(f"Recursive Fibonacci({n}) = {rec_result}")
+    print(f"Total recursive calls made: {recursive_call_count}")
+
+    # Efficiency comparison
+    print("\n--- Efficiency Comparison ---")
+    print(f"Iterative: O(n) time, O(1) space — efficient, uses a simple loop")
+    print(f"Recursive: O(2^n) time, O(n) space — very slow for large n due to repeated calculations")
+    print(f"For n={n}, recursion made {recursive_call_count} calls vs iterative's ~{n} steps")
+
+
+if __name__ == "__main__":
+    main()

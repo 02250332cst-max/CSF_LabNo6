@@ -1,0 +1,30 @@
+# Task 1: Linear Search
+
+
+def linear_search(lst, target):
+    """
+    Performs a linear search on a list.
+    Returns the 1-based position if found, else -1.
+    Time Complexity: O(n)
+    """
+    for i in range(len(lst)):
+        if lst[i] == target:
+            return i + 1  # Return 1-based position
+    return -1
+
+
+def main():
+    lst = [10, 20, 30, 40, 50]
+    print(f"List: {lst}")
+
+    target = int(input("Enter element to search: "))
+    position = linear_search(lst, target)
+
+    if position != -1:
+        print(f"Element found at position {position}")
+    else:
+        print("Element not found")
+
+
+if __name__ == "__main__":
+    main()

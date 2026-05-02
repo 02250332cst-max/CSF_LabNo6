@@ -1,0 +1,76 @@
+# Task 7: Stack + Sorting
+
+
+class Stack:
+    """
+    Stack data structure using a Python list.
+    Follows LIFO (Last In, First Out) principle.
+    """
+
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        """Push an element onto the top of the stack."""
+        self.items.append(item)
+        print(f"Pushed: {item} -> Stack: {self.items}")
+
+    def pop(self):
+        """Remove and return the top element."""
+        if not self.is_empty():
+            return self.items.pop()
+        return None
+
+    def peek(self):
+        """Return the top element without removing it."""
+        if not self.is_empty():
+            return self.items[-1]
+        return None
+
+    def is_empty(self):
+        """Check if the stack is empty."""
+        return len(self.items) == 0
+
+    def to_list(self):
+        """Convert stack contents to a list."""
+        return list(self.items)
+
+    def __str__(self):
+        return str(self.items)
+
+
+def selection_sort(lst):
+    """
+    Sorts a list using selection sort (ascending order).
+    Time Complexity: O(n^2)
+    """
+    n = len(lst)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if lst[j] < lst[min_index]:
+                min_index = j
+        lst[i], lst[min_index] = lst[min_index], lst[i]
+    return lst
+
+
+def main():
+    stack = Stack()
+
+    # Push elements onto the stack
+    elements = [42, 15, 8, 73, 23]
+    print("--- Pushing elements onto the Stack ---")
+    for el in elements:
+        stack.push(el)
+
+    # Convert stack to list
+    lst = stack.to_list()
+    print(f"\nStack converted to list: {lst}")
+
+    # Apply selection sort
+    sorted_lst = selection_sort(lst.copy())
+    print(f"List after Selection Sort: {sorted_lst}")
+
+
+if __name__ == "__main__":
+    main()

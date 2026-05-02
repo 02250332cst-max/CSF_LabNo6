@@ -1,0 +1,39 @@
+# Task 5: Factorial - Two Methods
+
+
+def iterative_factorial(n):
+    """
+    Calculates factorial using iteration (loop).
+    Time Complexity: O(n)
+    Space Complexity: O(1)
+    """
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+
+def recursive_factorial(n):
+    """
+    Calculates factorial using recursion.
+    Time Complexity: O(n)
+    Space Complexity: O(n) - due to call stack
+    Base case: 0! = 1, 1! = 1
+    """
+    if n == 0 or n == 1:
+        return 1
+    return n * recursive_factorial(n - 1)
+
+
+def main():
+    n = int(input("Enter number: "))
+
+    if n < 0:
+        print("Factorial is not defined for negative numbers.")
+    else:
+        print(f"Iterative factorial = {iterative_factorial(n)}")
+        print(f"Recursive factorial = {recursive_factorial(n)}")
+
+
+if __name__ == "__main__":
+    main()
